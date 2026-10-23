@@ -218,3 +218,33 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Byte-compiled / cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Ambientes virtuais e variáveis de ambiente
+venv/
+.venv/
+env/
+.env
+
+# Checkpoints do Jupyter Notebook
+.ipynb_checkpoints/
+
+# Datasets e imagens brutas (evita travar o GitHub com arquivos gigantes)
+data/
+datasets/
+*.zip
+*.tar.gz
+*.rar
+
+# Logs de treino do YOLO / TensorFlow (caso queira manter apenas os pesos finais)
+runs/
+wandb/
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db

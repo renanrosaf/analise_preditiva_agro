@@ -1,0 +1,94 @@
+{
+  "img_size": [
+    128,
+    128
+  ],
+  "num_classes": 14,
+  "class_names": [
+    "Pepper__bell___Bacterial_spot",
+    "Pepper__bell___healthy",
+    "Potato___Early_blight",
+    "Potato___Late_blight",
+    "Potato___healthy",
+    "Tomato_Bacterial_spot",
+    "Tomato_Early_blight",
+    "Tomato_Late_blight",
+    "Tomato_Leaf_Mold",
+    "Tomato_Septoria_leaf_spot",
+    "Tomato__Target_Spot",
+    "Tomato__Tomato_YellowLeaf__Curl_Virus",
+    "Tomato__Tomato_mosaic_virus",
+    "Tomato_healthy"
+  ],
+  "index_to_class": {
+    "0": {
+      "label": "Pepper__bell___Bacterial_spot",
+      "condicao": "Doente"
+    },
+    "1": {
+      "label": "Pepper__bell___healthy",
+      "condicao": "Saudavel"
+    },
+    "2": {
+      "label": "Potato___Early_blight",
+      "condicao": "Doente"
+    },
+    "3": {
+      "label": "Potato___Late_blight",
+      "condicao": "Doente"
+    },
+    "4": {
+      "label": "Potato___healthy",
+      "condicao": "Saudavel"
+    },
+    "5": {
+      "label": "Tomato_Bacterial_spot",
+      "condicao": "Doente"
+    },
+    "6": {
+      "label": "Tomato_Early_blight",
+      "condicao": "Doente"
+    },
+    "7": {
+      "label": "Tomato_Late_blight",
+      "condicao": "Doente"
+    },
+    "8": {
+      "label": "Tomato_Leaf_Mold",
+      "condicao": "Doente"
+    },
+    "9": {
+      "label": "Tomato_Septoria_leaf_spot",
+      "condicao": "Doente"
+    },
+    "10": {
+      "label": "Tomato__Target_Spot",
+      "condicao": "Doente"
+    },
+    "11": {
+      "label": "Tomato__Tomato_YellowLeaf__Curl_Virus",
+      "condicao": "Doente"
+    },
+    "12": {
+      "label": "Tomato__Tomato_mosaic_virus",
+      "condicao": "Doente"
+    },
+    "13": {
+      "label": "Tomato_healthy",
+      "condicao": "Saudavel"
+    }
+  },
+  "preprocessamento": {
+    "decodificar": "tf.io.decode_image(bytes, channels=3, expand_animations=False)",
+    "redimensionar": "tf.image.resize(img, img_size, method='bilinear')  (o mesmo usado no treino)",
+    "valores_de_pixel": "0-255 (float32)",
+    "rescaling_dentro_do_modelo": true,
+    "observacao": "NAO dividir por 255 na API: o modelo ja tem Rescaling(1/255). Decodificar/redimensionar com PIL ou OpenCV muda levemente os pixels e pode alterar previsoes; se usar, validar contra o pipeline do treino. OpenCV le em BGR: converter para RGB."
+  },
+  "treino": {
+    "melhor_epoca": 25,
+    "epocas_treinadas": 25,
+    "val_loss": 0.2667,
+    "val_accuracy": 0.9597
+  }
+}

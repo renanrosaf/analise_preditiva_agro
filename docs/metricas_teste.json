@@ -1,0 +1,17 @@
+{
+  "n_imagens_teste": 2609,
+  "n_classes": 14,
+  "n_erros": 124,
+  "multiclasse": {
+    "accuracy": 0.9525,
+    "f1_macro": 0.9517,
+    "f1_weighted": 0.952
+  },
+  "binario_doente_vs_saudavel": {
+    "accuracy": 0.9828,
+    "precision_doente": 0.9995,
+    "recall_doente": 0.9793,
+    "erros_criticos_doente_para_saudavel": 44,
+    "falsos_alarmes_saudavel_para_doente": 1
+  }
+}

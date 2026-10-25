@@ -1,0 +1,4 @@
+Escopo,Accuracy,Precision,Recall,F1-Score
+Multiclasse (Weighted),0.9525,0.9547,0.9525,0.952
+Multiclasse (Macro),0.9525,0.9463,0.9606,0.9517
+Binário (positivo = Doente),0.9828,0.9995,0.9793,0.9893

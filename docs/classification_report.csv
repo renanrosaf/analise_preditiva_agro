@@ -1,0 +1,15 @@
+,precision,recall,f1-score,support
+Tomato__Target_Spot,0.9259,0.8333,0.8772,210
+Potato___healthy,0.8214,1.0,0.902,23
+Tomato_Late_blight,0.9837,0.8397,0.906,287
+Tomato_healthy,0.8659,1.0,0.9282,239
+Tomato_Early_blight,0.9167,0.9533,0.9346,150
+Potato___Late_blight,0.9068,0.9733,0.9389,150
+Tomato_Septoria_leaf_spot,0.9418,0.9737,0.9575,266
+Pepper__bell___Bacterial_spot,0.9929,0.9329,0.9619,149
+Tomato_Bacterial_spot,0.981,0.9687,0.9748,319
+Potato___Early_blight,0.9615,1.0,0.9804,150
+Tomato_Leaf_Mold,0.986,0.986,0.986,143
+Pepper__bell___healthy,0.9865,0.991,0.9887,221
+Tomato__Tomato_mosaic_virus,0.9825,1.0,0.9912,56
+Tomato__Tomato_YellowLeaf__Curl_Virus,0.9959,0.9959,0.9959,246

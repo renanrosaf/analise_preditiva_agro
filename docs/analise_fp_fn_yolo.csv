@@ -1,0 +1,4 @@
+Modelo,Total_GT_Boxes,Verdadeiros_Positivos (TP),Falsos_Positivos (FP),Falsos_Negativos (FN),Taxa_Deteccao_TP (%),FDR_Falsos_Positivos (%)
+YOLOv8n,397,359,171,38,90.43,32.26
+YOLOv9t,397,362,167,35,91.18,31.57
+YOLOv11n,397,368,130,29,92.7,26.1

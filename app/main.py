@@ -23,7 +23,7 @@ LIMIAR_CONFIANCA_CNN = 0.70
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Executa uma única vez ao iniciar o servidor Uvicorn, carregando os modelos em memória."""
+    """Inicializa a aplicação validando os arquivos dos modelos no disco."""
     registry.carregar_todos()
     yield
 
@@ -53,13 +53,14 @@ def root():
 
 @app.get("/health", response_model=HealthResponse, tags=["Status"])
 def health_check() -> HealthResponse:
-    """Verifica se a CNN e as 3 versões do YOLO estão carregadas em memória."""
-    class_names = registry.cnn_meta.get("class_names", [])
+    """Verifica o status da API e disponibilidade dos modelos."""
+    cnn_meta = registry.get_cnn_meta()
+    class_names = cnn_meta.get("class_names", [])
     return HealthResponse(
         status="ok",
-        cnn_carregada=registry.cnn_model is not None,
+        cnn_carregada=True,
         num_classes_cnn=len(class_names),
-        modelos_yolo_carregados=list(registry.yolo_models.keys()),
+        modelos_yolo_carregados=list(registry.yolo_filenames.keys()),
     )
 
 
@@ -73,19 +74,17 @@ async def classificar_folha(
     arquivo: UploadFile = File(..., description="Imagem da folha (JPG, PNG ou WEBP)")
 ) -> ClassificacaoFolhaResponse:
     """
-    Recebe o upload de uma imagem de folha, valida o formato, aplica o pré-processamento
-    idêntico ao treinamento (TensorFlow 128x128 RGB) e retorna a condição fitossanitária,
-    a classe específica e o grau de confiança.
+    Recebe a imagem da folha, aplica o pré-processamento nativo do TensorFlow
+    e classifica usando a CNN (carregada sob demanda com cache).
     """
-    if registry.cnn_model is None:
-        raise HTTPException(status_code=503, detail="Modelo CNN não está carregado em memória.")
-
     conteudo_bytes = await ler_e_validar_imagem(arquivo)
-    img_size = tuple(registry.cnn_meta.get("img_size", [128, 128]))
+    cnn_meta = registry.get_cnn_meta()
+    img_size = tuple(cnn_meta.get("img_size", [128, 128]))
     img_batch = preprocessar_imagem_cnn(conteudo_bytes, img_size=img_size)
 
-    probs = registry.cnn_model(img_batch, training=False).numpy()[0]
-    class_names = registry.cnn_meta["class_names"]
+    modelo_cnn = registry.get_cnn_model()
+    probs = modelo_cnn(img_batch, training=False).numpy()[0]
+    class_names = cnn_meta["class_names"]
 
     indices_ordenados = np.argsort(probs)[::-1]
     idx_top1 = int(indices_ordenados[0])
@@ -118,7 +117,7 @@ async def classificar_folha(
     "/detectar-fruto",
     response_model=DeteccaoFrutoResponse,
     tags=["Visão Computacional - Frutos (YOLO)"],
-    summary="Detecta e localiza frutos (Tomato / apple) escolhendo dinamicamente YOLOv8, YOLOv9 ou YOLOv11",
+    summary="Detecta e localiza frutos escolhendo dinamicamente YOLOv8, YOLOv9 ou YOLOv11",
 )
 async def detectar_fruto(
     modelo: VersaoYolo = Query(
@@ -134,24 +133,14 @@ async def detectar_fruto(
     arquivo: UploadFile = File(..., description="Imagem dos frutos em campo/bancada (JPG, PNG ou WEBP)"),
 ) -> DeteccaoFrutoResponse:
     """
-    Recebe uma imagem via UploadFile e um Query Parameter dinâmico (?modelo=v8|v9|v11),
-    seleciona a instância pré-carregada no dicionário de modelos em memória e retorna
-    as coordenadas das bounding boxes (x1, y1, x2, y2), classes e confianças.
+    Recebe a imagem, seleciona o modelo YOLO solicitado sob demanda
+    e retorna as bounding boxes (x1, y1, x2, y2), classes e confianças.
     """
-    # 1. Busca a instância no dicionário pré-carregado em memória
-    if modelo not in registry.yolo_models:
-        raise HTTPException(
-            status_code=503,
-            detail=f"Modelo YOLO '{modelo}' não está carregado em memória.",
-        )
-
-    # 2. Valida o tipo de arquivo (retorna HTTP 400 se inválido/vazio/corrompido)
     conteudo_bytes = await ler_e_validar_imagem(arquivo)
     imagem_pil = decodificar_imagem_pil(conteudo_bytes)
     largura_img, altura_img = imagem_pil.size
 
-    # 3. Executa a inferência usando o modelo selecionado no dicionário
-    yolo_instance = registry.yolo_models[modelo]
+    yolo_instance = registry.get_yolo_model(modelo)
     resultados = yolo_instance.predict(
         source=imagem_pil,
         imgsz=640,
@@ -161,7 +150,6 @@ async def detectar_fruto(
     res = resultados[0]
     nomes_classes = res.names
 
-    # 4. Extrai cada bounding box (x1, y1, x2, y2), classe e confiança
     lista_deteccoes = []
     contagem_por_classe = {nome: 0 for nome in nomes_classes.values()}
 

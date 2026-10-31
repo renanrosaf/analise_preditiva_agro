@@ -6,12 +6,12 @@ API REST desenvolvida em **FastAPI** para automação do monitoramento fitossani
 
 | Recurso | Link de Acesso |
 | :--- | :--- |
-| **API em Produção (Render)** | [https://analise-preditiva-agro.onrender.com](https://www.google.com/search?q=https://analise-preditiva-agro.onrender.com) |
-| **Documentação Interativa (Swagger UI)** | [https://analise-preditiva-agro.onrender.com/docs](https://www.google.com/search?q=https://analise-preditiva-agro.onrender.com/docs) |
-| **Health Check da API** | [https://analise-preditiva-agro.onrender.com/health](https://www.google.com/search?q=https://analise-preditiva-agro.onrender.com/health) |
-| **Quadro Kanban no Trello (Público)** | [Acesse o Quadro do Projeto no Trello](https://www.google.com/search?q=COLE_AQUI_O_LINK_PUBLICO_DO_SEU_TRELLO) |
+| **API em Produção (Render)** | [https://analise-preditiva-agro.onrender.com](https://analise-preditiva-agro.onrender.com) |
+| **Documentação Interativa (Swagger UI)** | [https://analise-preditiva-agro.onrender.com/docs](https://analise-preditiva-agro.onrender.com/docs) |
+| **Health Check da API** | [https://analise-preditiva-agro.onrender.com/health](https://analise-preditiva-agro.onrender.com/health) |
+| **Quadro Kanban no Trello (Público)** | [Acesse o Quadro do Projeto no Trello](https://trello.com/invite/b/63d7daa59167879c509e4411/ATTI50a18e28ddf195bfc618bb89b466f8ee41355DC4/projeto-m2-ia-visao-computacional-folhas-e-frutos) |
 | **Vídeo de Apresentação (Google Drive)** | [Assista à Demonstração em Vídeo no Google Drive](https://www.google.com/search?q=COLE_AQUI_O_LINK_DO_SEU_VIDEO_NO_DRIVE) |
-| **Repositório GitHub (Privado)** | [https://github.com/renanrosaf/analise\_preditiva\_agro](https://www.google.com/search?q=https://github.com/renanrosaf/analise_preditiva_agro) |
+| **Repositório GitHub (Privado)** | [https://github.com/renanrosaf/analise\_preditiva\_agro](https://github.com/renanrosaf/analise_preditiva_agro) |
 
 ## 1. Contextualização e Problema que o Software Resolve
 

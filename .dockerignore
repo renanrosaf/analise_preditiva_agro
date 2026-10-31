@@ -1,0 +1,27 @@
+# Ambientes virtuais e cache do Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Controle de versão e IDE
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Notebooks, documentações e datasets (o container precisa apenas de app/ e models/)
+notebooks/
+docs/
+data/
+datasets/
+runs/
+wandb/
+*.ipynb
+*.zip
+*.rar
+*.tar.gz
+.env

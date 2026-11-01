@@ -6,12 +6,12 @@ API REST desenvolvida em **FastAPI** para automação do monitoramento fitossani
 
 | Recurso | Link de Acesso |
 | :--- | :--- |
-| **API em Produção (Render)** | [https://analise-preditiva-agro.onrender.com](https://www.google.com/search?q=https://analise-preditiva-agro.onrender.com) |
-| **Documentação Interativa (Swagger UI)** | [https://analise-preditiva-agro.onrender.com/docs](https://www.google.com/search?q=https://analise-preditiva-agro.onrender.com/docs) |
-| **Health Check da API** | [https://analise-preditiva-agro.onrender.com/health](https://www.google.com/search?q=https://analise-preditiva-agro.onrender.com/health) |
-| **Quadro Kanban no Trello (Público)** | [Acesse o Quadro do Projeto no Trello](https://www.google.com/search?q=COLE_AQUI_O_LINK_PUBLICO_DO_SEU_TRELLO) |
-| **Vídeo de Apresentação (Google Drive)** | [Assista à Demonstração em Vídeo no Google Drive](https://www.google.com/search?q=COLE_AQUI_O_LINK_DO_SEU_VIDEO_NO_DRIVE) |
-| **Repositório GitHub (Privado)** | [https://github.com/renanrosaf/analise\_preditiva\_agro](https://www.google.com/search?q=https://github.com/renanrosaf/analise_preditiva_agro) |
+| **API em Produção (Render)** | [https://analise-preditiva-agro.onrender.com](https://analise-preditiva-agro.onrender.com) |
+| **Documentação Interativa (Swagger UI)** | [https://analise-preditiva-agro.onrender.com/docs](https://analise-preditiva-agro.onrender.com/docs) |
+| **Health Check da API** | [https://analise-preditiva-agro.onrender.com/health](https://analise-preditiva-agro.onrender.com/health) |
+| **Quadro Kanban no Trello (Público)** | [Acesse o Quadro do Projeto no Trello](https://trello.com/invite/b/63d7daa59167879c509e4411/ATTI50a18e28ddf195bfc618bb89b466f8ee41355DC4/projeto-m2-ia-visao-computacional-folhas-e-frutos) |
+| **Vídeo de Apresentação (Google Drive)** | [Assista à Demonstração em Vídeo no Google Drive](https://drive.google.com/file/d/1PSTkPT-AoOyxaQA3FW5cpM5KrLqAGNoE/view?usp=sharing) |
+| **Repositório GitHub (Privado)** | [https://github.com/renanrosaf/analise\_preditiva\_agro](https://github.com/renanrosaf/analise_preditiva_agro) |
 
 ## 1. Contextualização e Problema que o Software Resolve
 
@@ -282,3 +282,11 @@ Acesse no navegador: **`http://localhost:8000/docs`**
 ## 8. Créditos e Licenças dos Datasets
 * **PlantVillage Dataset:** disponibilizado publicamente via [Kaggle](https://www.kaggle.com/datasets/emmarex/plantdisease).
 * **Apple and Tomato Detection Dataset (v1):** disponibilizado por `workshop-qdwaw` no [Roboflow Universe](https://universe.roboflow.com/workshop-qdwaw/apple-and-tomato-detection1/dataset/1) sob licença **CC BY 4.0**.
+
+
+## 9. Autor
+
+**Renan Rosa Ferreira**
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/renanrosaferreira/)
+[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/renanrosaf)
